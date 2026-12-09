@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The dimension n = 2 is included. Singular boundary states are excluded by positive definiteness. A repeated positive eigenvalue is permitted.",
+      "clause": "faithful-states",
+      "conclusion": "The two conclusions apply to every faithful pair in a common dimension once its spectra obey the mixing order.",
+      "definitions": "Matrix.PosDef entails Hermiticity and strictly positive spectrum. The equation A.trace = 1 encodes the normalization of Definition 2.5.",
+      "dependencies": "The frozen target imports Mathlib for complex matrices, positive definiteness, trace and the Hermitian eigenvalue vector.",
+      "hypotheses": "Each of A and B must satisfy positive definiteness and trace one before the spectral mixing implication applies.",
+      "nonvacuity": "The complex matrix I/n is faithful in each allowed dimension. It has trace one and is positive definite.",
+      "quantifiers": "For every natural n satisfying 2 ≤ n, both A and B range independently over square complex matrices of size n.",
+      "scope_and_credit": "The dimension range is from Gibilisco and Isola’s Conjecture 4.2 on p. 11 and the faithful-state domain comes from Definition 2.5 on p. 4.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The cube-root embedding and fixed identity are available at all faithful states, including the maximally mixed state with repeated eigenvalues.",
+      "clause": "cube-root-pullback",
+      "conclusion": "The geometric curvature of this scaled embedding is the quantity represented by spectralCurvature in the two Lean inequalities.",
+      "definitions": "Definitions 4.5–4.6 give p times the matrix 1/p power and the scalar curvature of the resulting pullback. At p = 3 the real trace metric uses the matrix cube root and α = 1/3.",
+      "dependencies": "The fixed metric and scal3 at upstream lines 138–143 use the derivative of alphaEmbed3 in the trace-one chart. The lemma at lines 792–805 connects it to the formula.",
+      "hypotheses": "Positive definiteness gives the faithful domain of the matrix cube root and trace one is the domain condition of the density chart.",
+      "nonvacuity": "At I/n the cube root is n^(−1/3) times the identity and the embedding lies in the faithful region.",
+      "quantifiers": "The same fixed p = 3 pullback is used at every faithful state of every allowed matrix dimension.",
+      "scope_and_credit": "Gibilisco and Isola specify the geometric scalar curvature. The fixed TrureTuring declaration supplies the identity with the spectral representation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For n = 2 the only nonempty proper prefix has length one. Eigenvalue ties leave the sorted prefix sums unchanged.",
+      "clause": "spectral-mixing",
+      "conclusion": "The prefix comparisons mean A is more mixed than B, exactly the paper’s direction for its preorder.",
+      "definitions": "The comparator decides b ≤ a, so List.mergeSort orders the entries nonincreasingly and List.take k sums that prefix with multiplicities.",
+      "dependencies": "The target uses Mathlib Hermitian eigenvalues and MergeSort. The fixed upstream claim uses the order owned by PositiveSimplexGeometryAndMixing.",
+      "hypotheses": "The first input vector is the spectrum of A and the second is the spectrum of B. The last conjunct explicitly equates the full sums.",
+      "nonvacuity": "In dimension two, diag(1/2, 1/2) is more mixed than diag(3/4, 1/4) because 1/2 ≤ 3/4 and both full sums are one.",
+      "quantifiers": "The frozen statement checks every proper prefix for each pair. The extra natural index k = 0 gives equality of the empty sums.",
+      "scope_and_credit": "The preorder and spectral lifting are Definitions 2.3 and 2.6. The index shift and the harmless empty prefix implement those definitions in Lean.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equal eigenvalues contribute as many times as they appear in the finite spectrum. Every term of the fourth moment is positive in the faithful domain.",
+      "clause": "cube-root-moments",
+      "conclusion": "The frozen rootMoment is exactly the displayed sₖ, with Fin n providing the paper-facing sum over i = 1 through n.",
+      "definitions": "The power with real exponent 1/3 takes the positive cube root of each eigenvalue, and the outer natural exponent gives its kth power.",
+      "dependencies": "Mathlib supplies the real power and the finite sum. The fixed upstream root_moment at lines 755–759 relates the moments of the matrix root to this expression.",
+      "hypotheses": "The state is faithful, which implies each λᵢ is positive and makes the scalar cube-root convention agree with the Hermitian matrix cube root.",
+      "nonvacuity": "For I/n the moment equals n times the kth power of n^(−1/3), so the denominator moment s₄ is positive.",
+      "quantifiers": "For each moment index k the sum traverses the entire finite spectrum. The curvature uses indices 1, 2, 4, 5 and 6.",
+      "scope_and_credit": "The cube root specializes Definition 4.5. The power-sum notation and evaluation come from the fixed TrureTuring representation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The denominator remains positive at I/n and at repeated positive spectra. No denominator claim for singular states is needed for this question.",
+      "clause": "curvature-ratio",
+      "conclusion": "The ratio in the README is the one computed by spectralCurvature. The pinned geometric bridge identifies it with the scalar curvature in the source question.",
+      "definitions": "Lean preserves all coefficients, powers and parentheses. The entire first difference multiplies s₄ and the denominator is nine times the square of s₄.",
+      "dependencies": "The algebraic expression is frozen in Target.lean. Fixed upstream scal3_eq_spectral_ratio gives the chart curvature identity at each faithful state.",
+      "hypotheses": "The positivity of the input spectrum and n ≥ 2 give s₄ > 0, so the division has a nonzero denominator on the intended domain.",
+      "nonvacuity": "At I/n the fourth moment equals n^(−1/3), giving denominator 9n^(−2/3) strictly above zero.",
+      "quantifiers": "The ratio denotes scalar curvature at an arbitrary faithful A in every dimension n ≥ 2, and the same expression is evaluated at B.",
+      "scope_and_credit": "Definition 4.6 names the geometric quantity. The displayed coordinate-to-spectral formula is credited to the fixed TrureTuring work.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Identical matrices and equal spectrum multisets remain in scope for the weak conclusion. For equal multisets the power sums agree.",
+      "clause": "weak-monotonicity",
+      "conclusion": "The first conjunct writes the same inequality with B on the left and A on the right using the symbol ≤.",
+      "definitions": "Under Definition 2.8, Schur increase means A more mixed than B implies curvature at A at least curvature at B.",
+      "dependencies": "Target.lean evaluates the ratio on the ordered spectra. The first conjunct of the fixed result gives the geometric inequality using the fixed curvature bridge.",
+      "hypotheses": "Both matrices satisfy the common dimension and state conditions, and the spectrum of A is more mixed than that of B.",
+      "nonvacuity": "A = B = I/n realizes the weak equality case, and the diagonal pair in dimension two also realizes the mixing premise with unequal spectra.",
+      "quantifiers": "For every allowed dimension and ordered pair of faithful states, the mixing premise yields the weak inequality without another condition.",
+      "scope_and_credit": "The implication is the weak part of Gibilisco and Isola’s strict Schur-increase clause for p = 3. The corresponding proof is TrureTuring result.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A repeated eigenvalue is permitted. A same-spectrum pair, including distinct unitarily conjugate matrices, lies in the weak part only.",
+      "clause": "strict-monotonicity",
+      "conclusion": "The second conjunct requires curvature at B strictly less than curvature at A under the distinct-multiset hypothesis.",
+      "definitions": "A spectrum vector of length n represents its eigenvalues with multiplicity. Two such vectors have equal multisets exactly when a permutation matches the components.",
+      "dependencies": "Lean expresses multiset equivalence through Equiv.Perm on Fin n. The second conjunct of fixed result has the same permutation guard.",
+      "hypotheses": "Alongside spectral mixing the strict clause assumes that no permutation of the eigenvalue indices realizes equality between the two vectors.",
+      "nonvacuity": "The faithful diagonal states with spectra (1/2, 1/2) and (3/4, 1/4) satisfy the order and have distinct multisets, so the strict premise can hold.",
+      "quantifiers": "For every pair already satisfying the common state and order premises, the strict implication tests whether any permutation of Fin n matches the two spectra.",
+      "scope_and_credit": "The strictness convention is read from Definition 2.4 with the spectral lifting in Definition 2.6 and the quantum order in Definition 2.8.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "fc5ad82760d843421d85cda7220af7d2bf4203c78957fb0ff24d0b22f2873ac5",
+  "repository": "lean4human/L4H-20261209-165018-9D8C-GibiliscoIsolaQuantumCubeRootScalarCurvature",
+  "reviewer_operation": "site-review-51ozGlzALPGKiMIncPkNHt_7kiNTZJ8BhB3ngoPc4T8",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I checked every premise and both conclusions of the registered p = 3 slice against Conjecture 4.2, Definitions 4.5–4.6 on p. 11 and Definitions 2.3–2.6 and 2.8 on pp. 3–5. The slice includes all n ≥ 2 and all faithful pairs. The weak comparison applies to every faithful pair satisfying the spectral mixing premise. The same premise gives a strict comparison when the spectral multisets differ. The fixed upstream curvature identity connects the extra spectral representation in the frozen README to the geometric scalar curvature specified in the paper. Each clause below quotes bytes from the frozen README and the fixed Target.lean.",
+  "source_digest": "34512c9d3b0bb9a3f40a3aaee30b199316aa614d8fef98aaa36992d4b43b06d3",
+  "target_id": "proposition"
+}
