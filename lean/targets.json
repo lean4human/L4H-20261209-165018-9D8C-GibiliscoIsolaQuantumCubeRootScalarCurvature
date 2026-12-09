@@ -9,5 +9,34 @@
   "harness_revision": "7c4d354f939d2feac97eac7fb0ee0a1ef09fe091",
   "repository": "lean4human/L4H-20261209-165018-9D8C-GibiliscoIsolaQuantumCubeRootScalarCurvature",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each integer $n\\ge 2$, let $\\mathcal D_n^1$ be the manifold of positive-definite Hermitian $n\\times n$ complex matrices of trace one. Equip it with the metric induced by the pullback along $A\\mapsto 3A^{1/3}$ of the real trace inner product $\\langle X,Y\\rangle=\\operatorname{Re}\\operatorname{Tr}(X^*Y)$. Write $\\mathrm{Scal}_3$ for its scalar curvature. This is the $\\alpha=1/3$ geometry in the paper's parametrization.\n\nFor $A,B\\in\\mathcal D_n^1$, call $A$ more mixed than $B$ when $\\sum_{i=1}^k\\lambda_i^\\downarrow(A)\\le\\sum_{i=1}^k\\lambda_i^\\downarrow(B)$ for every $1\\le k<n$ and the total sums agree. Here $\\lambda^\\downarrow$ lists the eigenvalues in decreasing order with multiplicities. Prove that whenever $A$ is more mixed than $B$, $\\mathrm{Scal}_3(B)\\le \\mathrm{Scal}_3(A)$, with strict inequality whenever their eigenvalue multisets differ.\n\nThe Lean target uses the following spectral formula for this curvature, where $s_k=\\sum_{i=1}^n(\\lambda_i(A)^{1/3})^k$.\n$$\n\\mathrm{Scal}_3(A)=\n\\frac{\\bigl((4n^2-2)s_1^2-2ns_2\\bigr)s_4-8ns_1s_5+8s_6}{9s_4^2}.\n$$",
+          "title": "Gibilisco–Isola Conjecture 4.2 for quantum cube-root scalar curvature (p = 3)",
+          "value": "The inequality makes the cube-root curvature a measure of spectral mixing and gives strict growth along mixing that changes the spectrum, including states with repeated eigenvalues."
+        },
+        "zh": {
+          "statement": "对每个整数 $n\\ge 2$，令 $\\mathcal D_n^1$ 为迹等于一的 $n\\times n$ 复正定厄米矩阵所成的流形。通过映射 $A\\mapsto 3A^{1/3}$ 拉回复矩阵空间的实迹内积 $\\langle X,Y\\rangle=\\operatorname{Re}\\operatorname{Tr}(X^*Y)$，所得度量的标量曲率记为 $\\mathrm{Scal}_3$。这对应原文参数化中 $\\alpha=1/3$ 的几何。\n\n对 $A,B\\in\\mathcal D_n^1$，按照原文约定，若对每个 $1\\le k<n$ 都有 $\\sum_{i=1}^k\\lambda_i^\\downarrow(A)\\le\\sum_{i=1}^k\\lambda_i^\\downarrow(B)$，且特征值总和相等，则称 $A$ 比 $B$ 更混合。这里 $\\lambda^\\downarrow$ 将特征值按降序排列并计入重数。证明当 $A$ 比 $B$ 更混合时，$\\mathrm{Scal}_3(B)\\le \\mathrm{Scal}_3(A)$。若两者的特征值多重集不同，则不等式严格成立。\n\nLean 目标使用该曲率的下列谱公式，其中 $s_k=\\sum_{i=1}^n(\\lambda_i(A)^{1/3})^k$。\n$$\n\\mathrm{Scal}_3(A)=\n\\frac{\\bigl((4n^2-2)s_1^2-2ns_2\\bigr)s_4-8ns_1s_5+8s_6}{9s_4^2}.\n$$",
+          "title": "Gibilisco–Isola 猜想 4.2 的量子立方根标量曲率情形（p = 3）",
+          "value": "该不等式给出了度量谱混合程度的曲率量。只要混合改变了特征值多重集，曲率就会严格增加，包括有重特征值的状态。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Paolo Gibilisco",
+          "Tommaso Isola"
+        ],
+        "locator": "§4.3, printed and PDF p. 11, Conjecture 4.2, second bullet at p = 3, and Definitions 4.5–4.6. The mixing order and strictness are specified in Definitions 2.3–2.6 and 2.8, pp. 3–5.",
+        "path": "README.md",
+        "prior_credit": "Gibilisco and Isola proposed this monotonicity as the p = 3 instance of the second clause of Conjecture 4.2. TrureTuring formalized this instance for all n ≥ 2 in QuantumCubeRootScalarCurvatureMonotone.result. The spectral representation in the Lean target is identified with the pullback curvature by scal3_eq_spectral_ratio.",
+        "revision": "c8ba7ae5797c463c7c8e659bcfff3fac5654ef62",
+        "sha256": "34512c9d3b0bb9a3f40a3aaee30b199316aa614d8fef98aaa36992d4b43b06d3"
+      },
+      "state": "preparing",
+      "target_digest": "bebbe1607ef93417505cc1be5bc8515cd47276af1ff6e644d0fc5cee68ff096e"
+    }
+  }
 }
