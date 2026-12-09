@@ -24,6 +24,30 @@
           "value": "该不等式给出了度量谱混合程度的曲率量。只要混合改变了特征值多重集，曲率就会严格增加，包括有重特征值的状态。"
         }
       },
+      "review": {
+        "boundary_cases": "The smallest dimension is two. The empty prefix is automatic and the full prefix is an equality. Positive spectra may have ties. The denominator 9s₄² is strictly positive and equal spectral multisets invoke the weak comparison.",
+        "correspondence": {
+          "conclusion": "The scalar curvature at A is at least the scalar curvature at B. If the eigenvalue multisets differ, the comparison is strict.",
+          "correspondence": "The pinned scal3_eq_spectral_ratio identifies the pullback scalar curvature with the displayed ratio. The Lean proposition compares that ratio in the paper’s orientation and expresses equal multisets through a permutation of Fin n.",
+          "definitions": "Definition 2.5 supplies faithful trace-one states. Definitions 2.3 and 2.6 supply the decreasingly sorted spectral preorder. Definitions 2.4 and 2.8 give the weak direction and the strict spectral condition.",
+          "hypotheses": "The matrices A and B are complex and positive definite of trace one in a common dimension n ≥ 2, and the proper sorted prefix sums for A are bounded above by those for B with equal totals.",
+          "reviewer": "site-review-51ozGlzALPGKiMIncPkNHt_7kiNTZJ8BhB3ngoPc4T8",
+          "scope": "The target covers the whole quantum p = 3 slice, with every faithful pair and every dimension n ≥ 2. The TrureTuring prior-solution credit applies to this slice.",
+          "source_statement": "The registered statement specializes the second bullet of Conjecture 4.2, §4.3, p. 11, to p = 3 for every n ≥ 2. Definitions 4.5–4.6 identify the metric and its scalar curvature."
+        },
+        "dependencies": "Target.lean imports Mathlib for the eigenvalues, decreasing sort, finite sums and real powers. The fixed TrureTuring identity establishes the interpretation of the spectral expression and the fixed result proves both comparisons.",
+        "domains": "The matrix type is Matrix (Fin n) (Fin n) ℂ. Positive definiteness entails Hermiticity. The trace-one equalities give the faithful density manifold and the spectrum is a real Fin n vector.",
+        "evidence": {
+          "audit_sha256": "c2fdc7e1bf6b6d47d6c02976df609ee35997bf7485c2d88b3aefda1abc20a4d6",
+          "owner_pull_request": 1,
+          "proposal_sha256": "fc5ad82760d843421d85cda7220af7d2bf4203c78957fb0ff24d0b22f2873ac5"
+        },
+        "nonvacuity": "In every allowed dimension I/n is a feasible state. Perturbing the first two diagonal entries by +δ and −δ with 0 < δ < 1/n gives a faithful comparison state of different spectrum. I/n remains the more mixed state.",
+        "preparer": "site-publication-c8ba7ae5797c463c7c8e659bcfff3fac5654ef62",
+        "reviewer": "site-review-51ozGlzALPGKiMIncPkNHt_7kiNTZJ8BhB3ngoPc4T8",
+        "source_sha256": "34512c9d3b0bb9a3f40a3aaee30b199316aa614d8fef98aaa36992d4b43b06d3",
+        "target_digest": "bebbe1607ef93417505cc1be5bc8515cd47276af1ff6e644d0fc5cee68ff096e"
+      },
       "source": {
         "authors": [
           "Paolo Gibilisco",
@@ -35,7 +59,7 @@
         "revision": "c8ba7ae5797c463c7c8e659bcfff3fac5654ef62",
         "sha256": "34512c9d3b0bb9a3f40a3aaee30b199316aa614d8fef98aaa36992d4b43b06d3"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "bebbe1607ef93417505cc1be5bc8515cd47276af1ff6e644d0fc5cee68ff096e"
     }
   }
